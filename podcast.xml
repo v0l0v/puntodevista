@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Wed, 18 Nov 2026 08:15:01 +0000</lastBuildDate>
+<lastBuildDate>Thu, 19 Nov 2026 08:14:40 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2014,6 +2014,24 @@ Además, nos adentramos en el vibrante mundo de la fotografía analógica con la
     <itunes:summary><![CDATA[El episodio de hoy de 'Punto de Vista' nos sumerge en un fascinante recorrido por la actualidad y el archivo de la fotografía. Exploramos la visión audaz de Rafael Pavarotti y su influyente trabajo en la moda, la intuición inconfundible de Graciela Iturbide, y la promesa de lo nuevo en la obra de Trent Parke. También nos asomamos a la faceta fotográfica temprana de Stanley Kubrick y rendimos un emotivo tributo a Bruno Barbey, mientras descubrimos la narrativa detrás de la obra de Lucien Hervé.
 
 Además, nos adentramos en el vibrante mundo de la fotografía analógica con las últimas novedades de Lomography y las reflexiones sobre la cámara como herramienta esencial en 35mmc. El programa culmina con una panorámica de fotolibros inspiradores y una carta que nos invita a cuestionar el valor que otorgamos a los regalos que no nos han costado esfuerzo, todo ello en un diálogo constante entre la creación, la memoria y la perspectiva personal.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 60 · Punto de Vista: Retratos Colectivos y la Memoria de la Imagen</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-11-19.mp3</guid>
+    <pubDate>Thu, 19 Nov 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[El episodio de hoy en 'Punto de Vista' nos sumerge en la vitalidad de la fotografía colectiva y la riqueza de los archivos históricos, explorando cómo la imagen captura tanto el presente efímero como el legado duradero. Desde la caravana-cuarto oscuro del Colectivo Trigone hasta la redescubierta obra psicodélica de Joan, una ama de casa de los sesenta, el programa traza un arco fascinante entre la experimentación contemporánea y la revalorización de talentos olvidados. Dedicamos un espacio especial a la figura de William Klein en su centenario, y nos adentramos en la nostalgia y la intimidad de la fotografía analógica a través de relatos personales y proyectos que celebran el proceso químico.
+
+Además, el recorrido nos lleva por un panorama diverso de creadores y exposiciones, desde el proyecto fotográfico de 100 días de Otoño Kovach hasta las proyecciones de Art Streiber, sin olvidar la mirada única de Nakaw con su cámara Fisheye en Chiang Mai. Rescatamos del archivo joyas que dialogan con la actualidad, como la obra de Alexandre Silberman y la tradición del formato medio. Finalmente, la newsletter del día nos invita a reflexionar sobre la profunda sabiduría que se esconde en las miradas, un tributo a la capacidad de la fotografía para revelar el alma humana.]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-11-19.mp3" length="10805975" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-11-19.jpg"/>
+    <itunes:duration>7:30</itunes:duration>
+    <itunes:title>Episodio 60 · Punto de Vista: Retratos Colectivos y la Memoria de la Imagen</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[El episodio de hoy en 'Punto de Vista' nos sumerge en la vitalidad de la fotografía colectiva y la riqueza de los archivos históricos, explorando cómo la imagen captura tanto el presente efímero como el legado duradero. Desde la caravana-cuarto oscuro del Colectivo Trigone hasta la redescubierta obra psicodélica de Joan, una ama de casa de los sesenta, el programa traza un arco fascinante entre la experimentación contemporánea y la revalorización de talentos olvidados. Dedicamos un espacio especial a la figura de William Klein en su centenario, y nos adentramos en la nostalgia y la intimidad de la fotografía analógica a través de relatos personales y proyectos que celebran el proceso químico.
+
+Además, el recorrido nos lleva por un panorama diverso de creadores y exposiciones, desde el proyecto fotográfico de 100 días de Otoño Kovach hasta las proyecciones de Art Streiber, sin olvidar la mirada única de Nakaw con su cámara Fisheye en Chiang Mai. Rescatamos del archivo joyas que dialogan con la actualidad, como la obra de Alexandre Silberman y la tradición del formato medio. Finalmente, la newsletter del día nos invita a reflexionar sobre la profunda sabiduría que se esconde en las miradas, un tributo a la capacidad de la fotografía para revelar el alma humana.]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
