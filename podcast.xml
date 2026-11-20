@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Thu, 19 Nov 2026 08:14:40 +0000</lastBuildDate>
+<lastBuildDate>Fri, 20 Nov 2026 08:15:08 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2032,6 +2032,24 @@ Además, el recorrido nos lleva por un panorama diverso de creadores y exposicio
     <itunes:summary><![CDATA[El episodio de hoy en 'Punto de Vista' nos sumerge en la vitalidad de la fotografía colectiva y la riqueza de los archivos históricos, explorando cómo la imagen captura tanto el presente efímero como el legado duradero. Desde la caravana-cuarto oscuro del Colectivo Trigone hasta la redescubierta obra psicodélica de Joan, una ama de casa de los sesenta, el programa traza un arco fascinante entre la experimentación contemporánea y la revalorización de talentos olvidados. Dedicamos un espacio especial a la figura de William Klein en su centenario, y nos adentramos en la nostalgia y la intimidad de la fotografía analógica a través de relatos personales y proyectos que celebran el proceso químico.
 
 Además, el recorrido nos lleva por un panorama diverso de creadores y exposiciones, desde el proyecto fotográfico de 100 días de Otoño Kovach hasta las proyecciones de Art Streiber, sin olvidar la mirada única de Nakaw con su cámara Fisheye en Chiang Mai. Rescatamos del archivo joyas que dialogan con la actualidad, como la obra de Alexandre Silberman y la tradición del formato medio. Finalmente, la newsletter del día nos invita a reflexionar sobre la profunda sabiduría que se esconde en las miradas, un tributo a la capacidad de la fotografía para revelar el alma humana.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 61 · Miradas que Cuentan: De Archivos Íntimos a Expediciones Polares</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-11-20.mp3</guid>
+    <pubDate>Fri, 20 Nov 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[En el episodio 61 de 'Punto de vista', exploramos la riqueza narrativa de la fotografía, desde las imágenes que documentan la vida y obra de figuras como Didier Lefèvre y Philippe R. Doumic en La Contemporaine y la Agencia Roger-Viollet, hasta las impactantes expediciones de Paul Nicklen en la Galería Iconic Images. Nos adentramos en exposiciones que celebran el arte de Cléo-Nikita Thomasson y Miron Zownir, y revisitamos la magia de Maggie Taylor. El programa también destaca la fotografía de bodas en analógico, reflexiones personales sobre la imagen favorita del año en 35mmc y la innovación de aplicaciones como WorthWait, ofreciendo un mosaico de la cultura visual contemporánea.
+
+La jornada nos lleva a través de un panorama diverso con la primera exposición en España de David Sims, la obra póstuma de Marina Yee y la serie "Los siete pecados mortales" de Howard Schatz. Revivimos el "Milagro" de Notre-Dame con Patrick Zachmann, la estética de Wes Anderson en LomoChrome y un estudio pionero de la fotografía coreana. Además, abrimos nuestro archivo para rescatar conversaciones con artistas como Feldsott y aventuras fotográficas en la Ruta 66 con Polaroid, culminando con un intrigante adelanto de nuestra Fotonewsletter que invita a la reflexión sobre el equilibrio entre la pasión fotográfica y las exigencias de la vida.]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-11-20.mp3" length="15108641" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-11-20.jpg"/>
+    <itunes:duration>10:29</itunes:duration>
+    <itunes:title>Episodio 61 · Miradas que Cuentan: De Archivos Íntimos a Expediciones Polares</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[En el episodio 61 de 'Punto de vista', exploramos la riqueza narrativa de la fotografía, desde las imágenes que documentan la vida y obra de figuras como Didier Lefèvre y Philippe R. Doumic en La Contemporaine y la Agencia Roger-Viollet, hasta las impactantes expediciones de Paul Nicklen en la Galería Iconic Images. Nos adentramos en exposiciones que celebran el arte de Cléo-Nikita Thomasson y Miron Zownir, y revisitamos la magia de Maggie Taylor. El programa también destaca la fotografía de bodas en analógico, reflexiones personales sobre la imagen favorita del año en 35mmc y la innovación de aplicaciones como WorthWait, ofreciendo un mosaico de la cultura visual contemporánea.
+
+La jornada nos lleva a través de un panorama diverso con la primera exposición en España de David Sims, la obra póstuma de Marina Yee y la serie "Los siete pecados mortales" de Howard Schatz. Revivimos el "Milagro" de Notre-Dame con Patrick Zachmann, la estética de Wes Anderson en LomoChrome y un estudio pionero de la fotografía coreana. Además, abrimos nuestro archivo para rescatar conversaciones con artistas como Feldsott y aventuras fotográficas en la Ruta 66 con Polaroid, culminando con un intrigante adelanto de nuestra Fotonewsletter que invita a la reflexión sobre el equilibrio entre la pasión fotográfica y las exigencias de la vida.]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
