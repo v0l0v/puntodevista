@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Fri, 20 Nov 2026 08:15:08 +0000</lastBuildDate>
+<lastBuildDate>Sat, 21 Nov 2026 08:14:59 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2050,6 +2050,24 @@ La jornada nos lleva a través de un panorama diverso con la primera exposición
     <itunes:summary><![CDATA[En el episodio 61 de 'Punto de vista', exploramos la riqueza narrativa de la fotografía, desde las imágenes que documentan la vida y obra de figuras como Didier Lefèvre y Philippe R. Doumic en La Contemporaine y la Agencia Roger-Viollet, hasta las impactantes expediciones de Paul Nicklen en la Galería Iconic Images. Nos adentramos en exposiciones que celebran el arte de Cléo-Nikita Thomasson y Miron Zownir, y revisitamos la magia de Maggie Taylor. El programa también destaca la fotografía de bodas en analógico, reflexiones personales sobre la imagen favorita del año en 35mmc y la innovación de aplicaciones como WorthWait, ofreciendo un mosaico de la cultura visual contemporánea.
 
 La jornada nos lleva a través de un panorama diverso con la primera exposición en España de David Sims, la obra póstuma de Marina Yee y la serie "Los siete pecados mortales" de Howard Schatz. Revivimos el "Milagro" de Notre-Dame con Patrick Zachmann, la estética de Wes Anderson en LomoChrome y un estudio pionero de la fotografía coreana. Además, abrimos nuestro archivo para rescatar conversaciones con artistas como Feldsott y aventuras fotográficas en la Ruta 66 con Polaroid, culminando con un intrigante adelanto de nuestra Fotonewsletter que invita a la reflexión sobre el equilibrio entre la pasión fotográfica y las exigencias de la vida.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 62 · Narrativas de la Luz: Desde la Crítica Bélica a la Poesía del Archivo</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-11-21.mp3</guid>
+    <pubDate>Sat, 21 Nov 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[En el episodio de hoy de 'Punto de Vista', exploramos la capacidad de la fotografía para desafiar, conmover e inspirar. Abrimos con una mirada crítica a la representación de la guerra en los medios, a través del análisis de David Shields, y nos adentramos en exposiciones que abordan desde la exploración polar hasta las historias no contadas de mujeres. La sección 'El Ojo de la Fotografía' nos trae una rica paleta de visiones, desde el cuerpo como archivo emocional en la obra de Sandra Paul, hasta la conmemoración de Marina Yee y la espontaneidad de la fotografía callejera.
+
+Continuamos nuestro recorrido con reseñas de equipos vintage y reflexiones sobre carreras fotográficas, antes de sumergirnos en un panorama de medios que nos lleva a la fotografía de placa seca, la alta costura de Irving Penn y las imágenes íntimas de Marina Yee. Cerramos con un viaje por proyectos que exploran la identidad, la historia de la cámara oscura, paisajes dramáticos de Islandia y la versatilidad de la fotografía analógica. Finalmente, rescatamos del archivo dos joyas que nos invitan a la conversación y a la creatividad con las cámaras panorámicas, conectando el pasado con las inquietudes visuales del presente.]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-11-21.mp3" length="17673063" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-11-21.jpg"/>
+    <itunes:duration>12:16</itunes:duration>
+    <itunes:title>Episodio 62 · Narrativas de la Luz: Desde la Crítica Bélica a la Poesía del Archivo</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[En el episodio de hoy de 'Punto de Vista', exploramos la capacidad de la fotografía para desafiar, conmover e inspirar. Abrimos con una mirada crítica a la representación de la guerra en los medios, a través del análisis de David Shields, y nos adentramos en exposiciones que abordan desde la exploración polar hasta las historias no contadas de mujeres. La sección 'El Ojo de la Fotografía' nos trae una rica paleta de visiones, desde el cuerpo como archivo emocional en la obra de Sandra Paul, hasta la conmemoración de Marina Yee y la espontaneidad de la fotografía callejera.
+
+Continuamos nuestro recorrido con reseñas de equipos vintage y reflexiones sobre carreras fotográficas, antes de sumergirnos en un panorama de medios que nos lleva a la fotografía de placa seca, la alta costura de Irving Penn y las imágenes íntimas de Marina Yee. Cerramos con un viaje por proyectos que exploran la identidad, la historia de la cámara oscura, paisajes dramáticos de Islandia y la versatilidad de la fotografía analógica. Finalmente, rescatamos del archivo dos joyas que nos invitan a la conversación y a la creatividad con las cámaras panorámicas, conectando el pasado con las inquietudes visuales del presente.]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
