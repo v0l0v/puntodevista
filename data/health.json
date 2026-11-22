@@ -1,9 +1,9 @@
 {
   "status": "healthy",
-  "generated_at": "2026-11-21T08:15:18.975661+00:00",
+  "generated_at": "2026-11-22T08:14:51.663913+00:00",
   "issues": [],
   "pipeline": {
-    "last_feeds_update": "2026-11-21T08:15:18.715124+00:00",
+    "last_feeds_update": "2026-11-22T08:14:51.376462+00:00",
     "warp_proxy_active": true,
     "circuit_breaker": {
       "state": "CLOSED",
@@ -12,24 +12,24 @@
     }
   },
   "feeds": {
-    "total_entries": 2039,
+    "total_entries": 2048,
     "sources_tracked": 23,
     "sources_breakdown": {
-      "odlp": 449,
+      "c41": 201,
+      "lomography": 144,
+      "35mmc": 228,
+      "odlp": 451,
+      "1854": 39,
       "aperture": 53,
       "blind": 130,
-      "35mmc": 225,
       "booooooom": 81,
       "shootitwithfilm": 56,
       "colossal": 118,
-      "lomography": 142,
-      "c41": 200,
       "magnum": 75,
       "huck": 39,
       "lensculture": 64,
       "featureshoot": 35,
       "clavoardiendo": 81,
-      "1854": 38,
       "tpj": 41,
       "asx": 37,
       "phroom": 28,
@@ -41,21 +41,21 @@
     }
   },
   "database": {
-    "articles_total": 2039,
-    "podcasts_total": 66,
+    "articles_total": 2048,
+    "podcasts_total": 67,
     "status": "ok"
   },
   "podcast": {
-    "total_episodes": 62,
-    "latest_date": "2026-11-21",
+    "total_episodes": 63,
+    "latest_date": "2026-11-22",
     "status": "ok"
   },
   "system": {
     "disk": {
       "total_gb": 73.6,
-      "used_gb": 44.2,
+      "used_gb": 44.3,
       "free_gb": 26.3,
-      "free_percent": 35.8
+      "free_percent": 35.7
     }
   }
 }

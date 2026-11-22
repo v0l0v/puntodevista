@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Sat, 21 Nov 2026 08:14:59 +0000</lastBuildDate>
+<lastBuildDate>Sun, 22 Nov 2026 08:14:37 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2068,6 +2068,24 @@ Continuamos nuestro recorrido con reseñas de equipos vintage y reflexiones sobr
     <itunes:summary><![CDATA[En el episodio de hoy de 'Punto de Vista', exploramos la capacidad de la fotografía para desafiar, conmover e inspirar. Abrimos con una mirada crítica a la representación de la guerra en los medios, a través del análisis de David Shields, y nos adentramos en exposiciones que abordan desde la exploración polar hasta las historias no contadas de mujeres. La sección 'El Ojo de la Fotografía' nos trae una rica paleta de visiones, desde el cuerpo como archivo emocional en la obra de Sandra Paul, hasta la conmemoración de Marina Yee y la espontaneidad de la fotografía callejera.
 
 Continuamos nuestro recorrido con reseñas de equipos vintage y reflexiones sobre carreras fotográficas, antes de sumergirnos en un panorama de medios que nos lleva a la fotografía de placa seca, la alta costura de Irving Penn y las imágenes íntimas de Marina Yee. Cerramos con un viaje por proyectos que exploran la identidad, la historia de la cámara oscura, paisajes dramáticos de Islandia y la versatilidad de la fotografía analógica. Finalmente, rescatamos del archivo dos joyas que nos invitan a la conversación y a la creatividad con las cámaras panorámicas, conectando el pasado con las inquietudes visuales del presente.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 63 · Ecos de lo visible: Reflejos, cámaras clásicas y el arte de la mirada fotográfica</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-11-22.mp3</guid>
+    <pubDate>Sun, 22 Nov 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[En el episodio de hoy, Punto de Vista nos sumerge en un fascinante viaje por la cultura visual, explorando cómo la fotografía captura y transforma la realidad. Desde las poéticas reflexiones que Djulijan de La Crouée descubre en superficies líquidas, hasta la profunda exploración del cuerpo como archivo emocional en la obra de Sandra Paul, el programa destaca la capacidad del arte fotográfico para revelar nuevas perspectivas en lo cotidiano. Además, nos deleitamos con el encanto atemporal de las cámaras plegables vintage y la búsqueda de inspiración en escenarios inesperados, demostrando que la belleza se esconde en los detalles menos obvios.
+
+Ampliando nuestro horizonte, repasamos cómo diversos medios abordan la política a través de enfoques multimedia, la apasionante tarea de rescatar historias fotográficas olvidadas y el debate filosófico en torno al prototipo artístico. Conectando pasado y presente, revisitamos joyas de archivo que resuenan con las temáticas actuales, subrayando la continuidad y evolución de la mirada fotográfica. Cerramos con un adelanto de la Fotonewsletter, que promete una reflexión personal sobre el valor inmaterial de los regalos, invitando a nuestros oyentes a seguir explorando la riqueza del universo visual.]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-11-22.mp3" length="13533896" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-11-22.jpg"/>
+    <itunes:duration>9:23</itunes:duration>
+    <itunes:title>Episodio 63 · Ecos de lo visible: Reflejos, cámaras clásicas y el arte de la mirada fotográfica</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[En el episodio de hoy, Punto de Vista nos sumerge en un fascinante viaje por la cultura visual, explorando cómo la fotografía captura y transforma la realidad. Desde las poéticas reflexiones que Djulijan de La Crouée descubre en superficies líquidas, hasta la profunda exploración del cuerpo como archivo emocional en la obra de Sandra Paul, el programa destaca la capacidad del arte fotográfico para revelar nuevas perspectivas en lo cotidiano. Además, nos deleitamos con el encanto atemporal de las cámaras plegables vintage y la búsqueda de inspiración en escenarios inesperados, demostrando que la belleza se esconde en los detalles menos obvios.
+
+Ampliando nuestro horizonte, repasamos cómo diversos medios abordan la política a través de enfoques multimedia, la apasionante tarea de rescatar historias fotográficas olvidadas y el debate filosófico en torno al prototipo artístico. Conectando pasado y presente, revisitamos joyas de archivo que resuenan con las temáticas actuales, subrayando la continuidad y evolución de la mirada fotográfica. Cerramos con un adelanto de la Fotonewsletter, que promete una reflexión personal sobre el valor inmaterial de los regalos, invitando a nuestros oyentes a seguir explorando la riqueza del universo visual.]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
