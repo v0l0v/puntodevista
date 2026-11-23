@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Sun, 22 Nov 2026 08:14:37 +0000</lastBuildDate>
+<lastBuildDate>Mon, 23 Nov 2026 08:16:08 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2086,6 +2086,24 @@ Ampliando nuestro horizonte, repasamos cómo diversos medios abordan la polític
     <itunes:summary><![CDATA[En el episodio de hoy, Punto de Vista nos sumerge en un fascinante viaje por la cultura visual, explorando cómo la fotografía captura y transforma la realidad. Desde las poéticas reflexiones que Djulijan de La Crouée descubre en superficies líquidas, hasta la profunda exploración del cuerpo como archivo emocional en la obra de Sandra Paul, el programa destaca la capacidad del arte fotográfico para revelar nuevas perspectivas en lo cotidiano. Además, nos deleitamos con el encanto atemporal de las cámaras plegables vintage y la búsqueda de inspiración en escenarios inesperados, demostrando que la belleza se esconde en los detalles menos obvios.
 
 Ampliando nuestro horizonte, repasamos cómo diversos medios abordan la política a través de enfoques multimedia, la apasionante tarea de rescatar historias fotográficas olvidadas y el debate filosófico en torno al prototipo artístico. Conectando pasado y presente, revisitamos joyas de archivo que resuenan con las temáticas actuales, subrayando la continuidad y evolución de la mirada fotográfica. Cerramos con un adelanto de la Fotonewsletter, que promete una reflexión personal sobre el valor inmaterial de los regalos, invitando a nuestros oyentes a seguir explorando la riqueza del universo visual.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 64 · Miradas atemporales: De París vintage a la persuasión de la imagen</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-11-23.mp3</guid>
+    <pubDate>Mon, 23 Nov 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[En el episodio de hoy de 'Punto de Vista', nos embarcamos en un fascinante viaje por la cultura fotográfica, desde las icónicas calles del París decimonónico hasta las reflexiones más contemporáneas sobre el arte y la técnica. Abrimos las páginas de 'El Ojo de la Fotografía' para explorar exposiciones que nos llevan de la mano de maestros como Baldus y Doisneau, descubrimos el compromiso social del fotógrafo Reza a través de una entrevista documental, y nos adentramos en la filosofía de vida de Françoise y Patrice Huguier, donde la felicidad se encuentra en la inmediatez del instante. Un recorrido que celebra la riqueza histórica y la vibrante actualidad de la imagen.
+
+Además, el programa nos sumerge en un panorama de medios donde la creatividad no tiene límites: desde la sinergia de los dípticos con cámaras de medio formato hasta la belleza de la fotografía instantánea en paisajes españoles, pasando por conmovedoras imágenes de eventos naturales y personales. Recuperamos joyas de nuestro archivo, recordándonos la atemporalidad de ciertas miradas y procesos químicos, y cerramos con un intrigante avance de nuestra fotonewsletter, que nos invita a reflexionar sobre los resortes de la persuasión en la fotografía, con raíces que se extienden hasta la antigua Grecia. Una entrega que promete inspirar y profundizar en el poder narrativo de cada instantánea.]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-11-23.mp3" length="15412653" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-11-23.jpg"/>
+    <itunes:duration>10:42</itunes:duration>
+    <itunes:title>Episodio 64 · Miradas atemporales: De París vintage a la persuasión de la imagen</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[En el episodio de hoy de 'Punto de Vista', nos embarcamos en un fascinante viaje por la cultura fotográfica, desde las icónicas calles del París decimonónico hasta las reflexiones más contemporáneas sobre el arte y la técnica. Abrimos las páginas de 'El Ojo de la Fotografía' para explorar exposiciones que nos llevan de la mano de maestros como Baldus y Doisneau, descubrimos el compromiso social del fotógrafo Reza a través de una entrevista documental, y nos adentramos en la filosofía de vida de Françoise y Patrice Huguier, donde la felicidad se encuentra en la inmediatez del instante. Un recorrido que celebra la riqueza histórica y la vibrante actualidad de la imagen.
+
+Además, el programa nos sumerge en un panorama de medios donde la creatividad no tiene límites: desde la sinergia de los dípticos con cámaras de medio formato hasta la belleza de la fotografía instantánea en paisajes españoles, pasando por conmovedoras imágenes de eventos naturales y personales. Recuperamos joyas de nuestro archivo, recordándonos la atemporalidad de ciertas miradas y procesos químicos, y cerramos con un intrigante avance de nuestra fotonewsletter, que nos invita a reflexionar sobre los resortes de la persuasión en la fotografía, con raíces que se extienden hasta la antigua Grecia. Una entrega que promete inspirar y profundizar en el poder narrativo de cada instantánea.]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
