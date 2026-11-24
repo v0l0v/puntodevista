@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Mon, 23 Nov 2026 08:16:08 +0000</lastBuildDate>
+<lastBuildDate>Tue, 24 Nov 2026 08:23:07 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2104,6 +2104,28 @@ Además, el programa nos sumerge en un panorama de medios donde la creatividad n
     <itunes:summary><![CDATA[En el episodio de hoy de 'Punto de Vista', nos embarcamos en un fascinante viaje por la cultura fotográfica, desde las icónicas calles del París decimonónico hasta las reflexiones más contemporáneas sobre el arte y la técnica. Abrimos las páginas de 'El Ojo de la Fotografía' para explorar exposiciones que nos llevan de la mano de maestros como Baldus y Doisneau, descubrimos el compromiso social del fotógrafo Reza a través de una entrevista documental, y nos adentramos en la filosofía de vida de Françoise y Patrice Huguier, donde la felicidad se encuentra en la inmediatez del instante. Un recorrido que celebra la riqueza histórica y la vibrante actualidad de la imagen.
 
 Además, el programa nos sumerge en un panorama de medios donde la creatividad no tiene límites: desde la sinergia de los dípticos con cámaras de medio formato hasta la belleza de la fotografía instantánea en paisajes españoles, pasando por conmovedoras imágenes de eventos naturales y personales. Recuperamos joyas de nuestro archivo, recordándonos la atemporalidad de ciertas miradas y procesos químicos, y cerramos con un intrigante avance de nuestra fotonewsletter, que nos invita a reflexionar sobre los resortes de la persuasión en la fotografía, con raíces que se extienden hasta la antigua Grecia. Una entrega que promete inspirar y profundizar en el poder narrativo de cada instantánea.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 65 · periodístico y atractivo para el episodio:</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-11-24.mp3</guid>
+    <pubDate>Tue, 24 Nov 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[Título periodístico y atractivo para el episodio:
+---Punto de Vista Fotográfico: El Día en Imágenes---
+---
+
+Resumen editorial de 2 párrafos en español para la web y el feed RSS:]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-11-24.mp3" length="6693904" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-11-24.jpg"/>
+    <itunes:duration>4:38</itunes:duration>
+    <itunes:title>Episodio 65 · periodístico y atractivo para el episodio:</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[Título periodístico y atractivo para el episodio:
+---Punto de Vista Fotográfico: El Día en Imágenes---
+---
+
+Resumen editorial de 2 párrafos en español para la web y el feed RSS:]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
