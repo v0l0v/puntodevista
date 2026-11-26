@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Wed, 25 Nov 2026 08:16:58 +0000</lastBuildDate>
+<lastBuildDate>Thu, 26 Nov 2026 08:17:12 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2144,6 +2144,24 @@ El recorrido nos lleva a través de un mosaico de voces y perspectivas, desde la
     <itunes:summary><![CDATA[En el episodio de hoy de 'Punto de Vista', exploramos la rica confluencia entre el legado histórico y las innovaciones contemporáneas en el mundo de la fotografía. Desde un emotivo homenaje a Léon Herschtritt en 'El Ojo de la Fotografía' hasta las nuevas convocatorias para becas curatoriales de Rencontres d’Arles, el programa dibuja un panorama vibrante de la cultura visual. También destacamos exposiciones como la de Ralph Gibson en París y la exploración de Grégoire Dupuis sobre las formas del océano, junto a iniciativas de vanguardia como talleres aéreos para mujeres fotógrafas y el lanzamiento de sistemas automatizados de revelado.
 
 El recorrido nos lleva a través de un mosaico de voces y perspectivas, desde la reinvención de la fotografía analógica con las composiciones de dípticos de Lomography hasta el uso de la imagen como herramienta de denuncia en 'Clavoardiendo Magazine' para visibilizar la violencia contra la mujer. Rescatamos del archivo joyas que nos invitan a la reflexión sobre la paciencia y la experimentación, y cerramos con un avance intrigante de nuestra fotonewsletter, que profundiza en la lógica y la razón detrás de cada decisión fotográfica, invitándonos a trascender la mera captura para convertir cada imagen en una declaración intencionada.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 67 · Instantáneas del Jueves: Explorando el Teatro de la Vida y la Persuasión Visual</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-11-26.mp3</guid>
+    <pubDate>Thu, 26 Nov 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[En este episodio de 'Punto de Vista', nos sumergimos en un vibrante panorama de la cultura fotográfica, recorriendo desde las exposiciones más destacadas hasta las últimas publicaciones y convocatorias internacionales. Iniciamos con un viaje a Estocolmo para explorar "El Teatro de la Vida" de Julia Fullerton-Batten, y nos detenemos en la obra de Stephen Lawson en la galería Jayne H Baum. Además, revisitamos los archivos con la propuesta de André Carrara en Hemeria, "Saludos", y descubrimos iniciativas que buscan democratizar la fotografía, como el Kanavu Aerial Workshop para mujeres fotógrafas.
+
+El programa continúa con un repaso por los Encuentros Fotográficos de Gijón, la fotografía orgánica de Almudena Romero, y un fotolibro esencial sobre salud mental de Juan de la Quintana y Gabriel Pastor Guzmán. También exploramos proyectos documentales de gran calado como la "Plataforma 2020" de Laura El-Tantawy y la exposición "Glaciares a derretirse" de Cinzia N. Rojas. Cerramos con una intrigante reflexión sobre el 'Kairos' en la fotografía, ese "santo grial" de la oportunidad y la relevancia, que nos invita a profundizar en el arte de la persuasión visual.]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-11-26.mp3" length="22484951" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-11-26.jpg"/>
+    <itunes:duration>15:36</itunes:duration>
+    <itunes:title>Episodio 67 · Instantáneas del Jueves: Explorando el Teatro de la Vida y la Persuasión Visual</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[En este episodio de 'Punto de Vista', nos sumergimos en un vibrante panorama de la cultura fotográfica, recorriendo desde las exposiciones más destacadas hasta las últimas publicaciones y convocatorias internacionales. Iniciamos con un viaje a Estocolmo para explorar "El Teatro de la Vida" de Julia Fullerton-Batten, y nos detenemos en la obra de Stephen Lawson en la galería Jayne H Baum. Además, revisitamos los archivos con la propuesta de André Carrara en Hemeria, "Saludos", y descubrimos iniciativas que buscan democratizar la fotografía, como el Kanavu Aerial Workshop para mujeres fotógrafas.
+
+El programa continúa con un repaso por los Encuentros Fotográficos de Gijón, la fotografía orgánica de Almudena Romero, y un fotolibro esencial sobre salud mental de Juan de la Quintana y Gabriel Pastor Guzmán. También exploramos proyectos documentales de gran calado como la "Plataforma 2020" de Laura El-Tantawy y la exposición "Glaciares a derretirse" de Cinzia N. Rojas. Cerramos con una intrigante reflexión sobre el 'Kairos' en la fotografía, ese "santo grial" de la oportunidad y la relevancia, que nos invita a profundizar en el arte de la persuasión visual.]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
