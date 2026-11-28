@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Fri, 27 Nov 2026 08:17:27 +0000</lastBuildDate>
+<lastBuildDate>Sat, 28 Nov 2026 08:15:31 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2180,6 +2180,24 @@ Además, viajamos por las exposiciones más recientes, desde Julia Fullerton-Bat
     <itunes:summary><![CDATA[En el episodio de hoy de 'Punto de Vista', rendimos homenaje a la icónica Veruschka, cuya influencia en la moda y la fotografía dejó una huella imborrable. Exploramos también las audaces colaboraciones editoriales, como la de Toiletpaper con Ellen von Unwerth en un calendario que promete desafiar las convenciones, y nos adentramos en el fascinante archivo de Bruce Davidson para descubrir su obra en color, una faceta menos conocida pero igualmente poderosa del maestro. Un recorrido que nos lleva desde el glamur hasta la intimidad de sus instantáneas.
 
 Además, viajamos por las exposiciones más recientes, desde Julia Fullerton-Batten en Estocolmo hasta David Gilbert en París, y nos sumergimos en las novedades de ferias como MIA Photo Fair. Repasamos la fotografía analógica con una mirada a la película Kodak Vision 3 y la experimentación con cámaras 3D, y cerramos con un intrigante dilema lunar en nuestra Fotonewsletter, invitando a la reflexión sobre los desafíos de la fotografía de paisaje. Un programa cargado de inspiración y visiones diversas para alimentar vuestra pasión por la imagen.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 69 · Ecos del Pasado y Miradas Contemporáneas: Un Sábado Fotográfico</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-11-28.mp3</guid>
+    <pubDate>Sat, 28 Nov 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[Este episodio de 'Punto de Vista' nos sumerge en un sábado de reflexión y descubrimiento, rindiendo homenaje a figuras legendarias y explorando la diversidad de la fotografía contemporánea. Desde el emotivo "In Memoriam" a Veruschka, la icónica musa que redefinió la moda y el arte visual, hasta la singular oportunidad de adquirir obras maestras de Peter Turnley, el programa de hoy es un testimonio de cómo el pasado y el presente se entrelazan en la narrativa visual. También destacamos colaboraciones artísticas audaces, como la de Toiletpaper con Ellen von Unwerth, y profundizamos en diálogos fotográficos que rescatan la historia a través de la Colección Ettore Molinario.
+
+Además, realizamos un extenso recorrido por las propuestas de la feria MIA Photo Fair 2027, las reflexiones sobre el diseño de cámaras en treinta y cinco milímetros ce, y una inspiradora selección de trabajos de autor que van desde la exploración de la masculinidad vulnerable hasta la captura de la serenidad en la fotografía instantánea. Cerramos con un viaje al archivo, rescatando joyas que, aunque no sean de hoy, nos siguen ofreciendo perspectivas valiosas sobre la creatividad y la técnica fotográfica, recordándonos que cada imagen es un punto de vista atemporal.]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-11-28.mp3" length="15647271" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-11-28.jpg"/>
+    <itunes:duration>10:51</itunes:duration>
+    <itunes:title>Episodio 69 · Ecos del Pasado y Miradas Contemporáneas: Un Sábado Fotográfico</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[Este episodio de 'Punto de Vista' nos sumerge en un sábado de reflexión y descubrimiento, rindiendo homenaje a figuras legendarias y explorando la diversidad de la fotografía contemporánea. Desde el emotivo "In Memoriam" a Veruschka, la icónica musa que redefinió la moda y el arte visual, hasta la singular oportunidad de adquirir obras maestras de Peter Turnley, el programa de hoy es un testimonio de cómo el pasado y el presente se entrelazan en la narrativa visual. También destacamos colaboraciones artísticas audaces, como la de Toiletpaper con Ellen von Unwerth, y profundizamos en diálogos fotográficos que rescatan la historia a través de la Colección Ettore Molinario.
+
+Además, realizamos un extenso recorrido por las propuestas de la feria MIA Photo Fair 2027, las reflexiones sobre el diseño de cámaras en treinta y cinco milímetros ce, y una inspiradora selección de trabajos de autor que van desde la exploración de la masculinidad vulnerable hasta la captura de la serenidad en la fotografía instantánea. Cerramos con un viaje al archivo, rescatando joyas que, aunque no sean de hoy, nos siguen ofreciendo perspectivas valiosas sobre la creatividad y la técnica fotográfica, recordándonos que cada imagen es un punto de vista atemporal.]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
