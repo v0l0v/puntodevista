@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Sat, 28 Nov 2026 08:15:31 +0000</lastBuildDate>
+<lastBuildDate>Sun, 29 Nov 2026 08:14:28 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2198,6 +2198,20 @@ Además, realizamos un extenso recorrido por las propuestas de la feria MIA Phot
     <itunes:summary><![CDATA[Este episodio de 'Punto de Vista' nos sumerge en un sábado de reflexión y descubrimiento, rindiendo homenaje a figuras legendarias y explorando la diversidad de la fotografía contemporánea. Desde el emotivo "In Memoriam" a Veruschka, la icónica musa que redefinió la moda y el arte visual, hasta la singular oportunidad de adquirir obras maestras de Peter Turnley, el programa de hoy es un testimonio de cómo el pasado y el presente se entrelazan en la narrativa visual. También destacamos colaboraciones artísticas audaces, como la de Toiletpaper con Ellen von Unwerth, y profundizamos en diálogos fotográficos que rescatan la historia a través de la Colección Ettore Molinario.
 
 Además, realizamos un extenso recorrido por las propuestas de la feria MIA Photo Fair 2027, las reflexiones sobre el diseño de cámaras en treinta y cinco milímetros ce, y una inspiradora selección de trabajos de autor que van desde la exploración de la masculinidad vulnerable hasta la captura de la serenidad en la fotografía instantánea. Cerramos con un viaje al archivo, rescatando joyas que, aunque no sean de hoy, nos siguen ofreciendo perspectivas valiosas sobre la creatividad y la técnica fotográfica, recordándonos que cada imagen es un punto de vista atemporal.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 70 · La Mirada del Bosque y el Viaje Interior: De Koudelka a la Fotografía del Año</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-11-29.mp3</guid>
+    <pubDate>Sun, 29 Nov 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[Punto de Vista explora la fotografía del alma: de los bosques de Schönbuch a los diarios íntimos de Koudelka]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-11-29.mp3" length="12585224" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-11-29.jpg"/>
+    <itunes:duration>8:44</itunes:duration>
+    <itunes:title>Episodio 70 · La Mirada del Bosque y el Viaje Interior: De Koudelka a la Fotografía del Año</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[Punto de Vista explora la fotografía del alma: de los bosques de Schönbuch a los diarios íntimos de Koudelka]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
