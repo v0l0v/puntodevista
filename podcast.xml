@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Sun, 29 Nov 2026 08:14:28 +0000</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 08:15:53 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2212,6 +2212,24 @@ Además, realizamos un extenso recorrido por las propuestas de la feria MIA Phot
     <itunes:title>Episodio 70 · La Mirada del Bosque y el Viaje Interior: De Koudelka a la Fotografía del Año</itunes:title>
     <itunes:author>Punto de vista</itunes:author>
     <itunes:summary><![CDATA[Punto de Vista explora la fotografía del alma: de los bosques de Schönbuch a los diarios íntimos de Koudelka]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 71 · Desvelando Archivos y Cruzando Fronteras: El Viaje Fotográfico de la Semana</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-11-30.mp3</guid>
+    <pubDate>Mon, 30 Nov 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[Este lunes, en Punto de Vista, nos sumergimos en una profunda exploración de los archivos fotográficos y las nuevas perspectivas que definen la cultura visual contemporánea. Desde las miradas íntimas y nunca antes vistas de Jessica Lange, presentadas en exposiciones que revelan su singular sintaxis visual, hasta la trascendental obra de Lola Álvarez Bravo, pionera de la fotografía mexicana del siglo XX, viajamos por la historia y el presente del arte de la imagen. Además, descubrimos las reflexiones de Marina Viguier sobre cómo la fotografía desafía las etiquetas impuestas y nos acercamos a los prestigiosos Royal Photographic Society Awards.
+
+El episodio también nos lleva a través de un panorama diverso de medios, destacando la exploración de la adolescencia por Hunter Mathews, la transformación urbana en galería de Kay Walkowiak, y proyectos tan intrigantes como el de Damien Aubin en una ciudad minera soviética abandonada. Recuperamos del archivo joyas que iluminan la técnica y la historia, y cerramos con un enigmático avance de nuestra Fotonewsletter, que promete una aventura fotográfica transcontinental. Una jornada para inspirar la mirada y encender la pasión por la fotografía en todas sus formas.]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-11-30.mp3" length="16434477" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-11-30.jpg"/>
+    <itunes:duration>11:24</itunes:duration>
+    <itunes:title>Episodio 71 · Desvelando Archivos y Cruzando Fronteras: El Viaje Fotográfico de la Semana</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[Este lunes, en Punto de Vista, nos sumergimos en una profunda exploración de los archivos fotográficos y las nuevas perspectivas que definen la cultura visual contemporánea. Desde las miradas íntimas y nunca antes vistas de Jessica Lange, presentadas en exposiciones que revelan su singular sintaxis visual, hasta la trascendental obra de Lola Álvarez Bravo, pionera de la fotografía mexicana del siglo XX, viajamos por la historia y el presente del arte de la imagen. Además, descubrimos las reflexiones de Marina Viguier sobre cómo la fotografía desafía las etiquetas impuestas y nos acercamos a los prestigiosos Royal Photographic Society Awards.
+
+El episodio también nos lleva a través de un panorama diverso de medios, destacando la exploración de la adolescencia por Hunter Mathews, la transformación urbana en galería de Kay Walkowiak, y proyectos tan intrigantes como el de Damien Aubin en una ciudad minera soviética abandonada. Recuperamos del archivo joyas que iluminan la técnica y la historia, y cerramos con un enigmático avance de nuestra Fotonewsletter, que promete una aventura fotográfica transcontinental. Una jornada para inspirar la mirada y encender la pasión por la fotografía en todas sus formas.]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
