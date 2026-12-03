@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Wed, 02 Dec 2026 08:30:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 08:31:26 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2266,6 +2266,22 @@ El programa también nos invita a reflexionar sobre la fotografía como un regis
     <itunes:summary><![CDATA[Este episodio de 'Punto de Vista' nos sumerge en un fascinante recorrido por la actualidad fotográfica, destacando la profunda conexión entre el pasado y el presente. Desde las enigmáticas imágenes "Unseen" de Jessica Lange en Polonia hasta la celebración de los 35 años de Tendance Floue con una subasta que abre sus archivos, exploramos cómo la memoria visual se redefine. También nos asomamos a la obra autobiográfica de Gilles Mercier y las innovaciones de festivales como Revela, que continúan impulsando la fotografía analógica contemporánea.
 
 El programa también nos invita a reflexionar sobre la fotografía como un registro de la experiencia humana y el entorno, con Elliot Ross documentando la brecha del agua en América y Susan Meiselas revisitando la revolución sandinista. Además, exploramos la influencia de artistas como Carrie Mae Weems y Wolfgang Tillmans, y la importancia de los premios y convocatorias que nutren el talento emergente. Cerramos este viaje con joyas rescatadas de los archivos, demostrando que la fotografía, en todas sus formas, es un diálogo constante entre lo que fue y lo que está por venir.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 74 · El Ojo de la Fotografía: Nuevos Retratos en el LomoChrome Classicolor y Memoria Tibetana</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-12-03.mp3</guid>
+    <pubDate>Thu, 03 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[Título:
+El Ojo de la Fotografía: Nuevos Retratos en el LomoChrome Classicolor y Memoria Tibetana]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-12-03.mp3" length="8611415" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-12-03.jpg"/>
+    <itunes:duration>5:58</itunes:duration>
+    <itunes:title>Episodio 74 · El Ojo de la Fotografía: Nuevos Retratos en el LomoChrome Classicolor y Memoria Tibetana</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[Título:
+El Ojo de la Fotografía: Nuevos Retratos en el LomoChrome Classicolor y Memoria Tibetana]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
