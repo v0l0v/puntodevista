@@ -164,10 +164,17 @@ def upsert_article(conn, item):
     source = (item.get('source') or item.get('_source') or 'general').strip()
     title = (item.get('title') or '').strip()
     photographer = item.get('photographer') or (', '.join(item['photographers']) if item.get('photographers') else None)
-    published_date = str(item.get('published_date') or item.get('date') or item.get('isoDate') or '')[:10]
+    published_date = str(item.get('published_date') or item.get('date') or item.get('_parsedDate') or item.get('isoDate') or '')[:10]
     summary = (item.get('summary') or item.get('excerpt') or '').strip()
     full_text = (item.get('full_text') or item.get('content') or summary).strip()
     image_url = (item.get('image_url') or item.get('image') or item.get('thumbnail') or '').strip()
+    if not image_url and full_text:
+        import re
+        for m in re.finditer(r'<img[^>]+src=[\'"]([^\'"]+)[\'"]', full_text):
+            u = m.group(1).replace('&amp;', '&').strip()
+            if u and not any(b in u.lower() for b in ('facebook.com', 'google', 'tracking', 'avatar', 'data:')):
+                image_url = u
+                break
 
     title_es = (item.get('title_es') or '').strip() or None
     summary_es = (item.get('summary_es') or '').strip() or None

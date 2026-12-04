@@ -48,6 +48,8 @@ def _inject_thumb(items, cache_file):
                     item['thumbnail'] = data['thumbnail']
                 if data.get('photographer') and not item.get('photographer'):
                     item['photographer'] = data['photographer']
+                if data.get('content_es') and not item.get('content_es'):
+                    item['content_es'] = data['content_es']
             # Sanitizar miniaturas de YouTube en cualquier caso
             if item.get('thumbnail') and 'youtube.com/embed/' in item['thumbnail']:
                 yt_m = re.search(r'youtube\.com/embed/([a-zA-Z0-9_-]+)', item['thumbnail'])
@@ -57,26 +59,53 @@ def _inject_thumb(items, cache_file):
         pass
 
 CACHE_UPDATERS = {
-    'lomography': lambda items: update_lomography_articles(items),
-    'booooooom': lambda items: update_booooooom_articles(items),
-    'swan': lambda items: (update_swan_articles(items), _inject_thumb(items, 'swan_articles.json')),
-    'lensculture': lambda items: (update_lensculture_articles(items[:10]), _inject_thumb(items, 'lensculture_articles.json')),
-    'odlp': lambda items: (update_odlp_articles(items[:10]), _inject_thumb(items, 'odlp_articles.json')),
-    'magnum': lambda items: (update_magnum_articles(items[:10]), _inject_thumb(items, 'magnum_articles.json')),
-    '35mmc': lambda items: (update_35mmc_articles(items[:10]), _inject_thumb(items, '35mmc_articles.json')),
-    'emulsive': lambda items: (update_emulsive_articles(items[:10]), _inject_thumb(items, 'emulsive_articles.json')),
-    'huck': lambda items: (update_huck_articles(items[:10]), _inject_thumb(items, 'huck_articles.json')),
-    'phroom': lambda items: (update_phroom_articles(items[:10]), _inject_thumb(items, 'phroom_articles.json')),
-    'tpj': lambda items: (update_tpj_articles(items[:10]), _inject_thumb(items, 'tpj_articles.json')),
+    'lomography': lambda items: (update_lomography_articles(items[:5]), _inject_thumb(items, 'lomography_articles.json')),
+    'booooooom': lambda items: (update_booooooom_articles(items[:5]), _inject_thumb(items, 'booooooom_articles.json')),
+    'swan': lambda items: (update_swan_articles(items[:5]), _inject_thumb(items, 'swan_articles.json')),
+    'lensculture': lambda items: (update_lensculture_articles(items[:5]), _inject_thumb(items, 'lensculture_articles.json')),
+    'odlp': lambda items: (update_odlp_articles(items[:5]), _inject_thumb(items, 'odlp_articles.json')),
+    'magnum': lambda items: (update_magnum_articles(items[:5]), _inject_thumb(items, 'magnum_articles.json')),
+    '35mmc': lambda items: (update_35mmc_articles(items[:5]), _inject_thumb(items, '35mmc_articles.json')),
+    'emulsive': lambda items: (update_emulsive_articles(items[:5]), _inject_thumb(items, 'emulsive_articles.json')),
+    'huck': lambda items: (update_huck_articles(items[:5]), _inject_thumb(items, 'huck_articles.json')),
+    'phroom': lambda items: (update_phroom_articles(items[:5]), _inject_thumb(items, 'phroom_articles.json')),
+    'tpj': lambda items: (update_tpj_articles(items[:5]), _inject_thumb(items, 'tpj_articles.json')),
 }
 
 
 def save_payload(filename, items, all_entries=None):
     payload = {'items': items, 'count': len(items), 'updated': date.today().isoformat()}
     dest_path = get_data_path(filename)
-    with open(dest_path, 'w', encoding='utf-8') as f:
+    tmp_path = dest_path + '.tmp'
+    with open(tmp_path, 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False)
-    print(f'  Guardado {filename} ({len(items)})')
+    try:
+        os.chmod(tmp_path, 0o664)
+    except Exception:
+        pass
+    os.replace(tmp_path, dest_path)
+    print(f'  Guardado {filename} ({len(items)})', flush=True)
+
+
+def _persist_all_feeds(source_items):
+    print('  Guardando JSONs individuales por fuente...', flush=True)
+    all_entries = []
+    for s_id, items in source_items.items():
+        all_entries.extend(items)
+        save_payload(f'{s_id}.json', items)
+
+    print('  Sincronizando con archivo histórico y generando feeds.json consolidado...', flush=True)
+    try:
+        from sync_archive import sync_source_json_files, export_full_feeds_json
+        from archive_db import get_connection
+        with get_connection() as conn:
+            sync_source_json_files(conn)
+            conn.commit()
+        export_full_feeds_json()
+    except Exception as e_sync:
+        print(f'  ⚠️ Error en sincronización de archivo histórico: {e_sync}', flush=True)
+        all_entries.sort(key=lambda x: x.get('_parsedDate') or x.get('date') or '', reverse=True)
+        save_payload('feeds.json', all_entries)
 
 
 def main():
@@ -127,18 +156,33 @@ def main():
             items = load_previous_items(f'{s_id}.json')
             if items:
                 print(f'     (recuperados {len(items)} artículos previos de {s_id}.json)')
+        else:
+            # Preservar campos ya traducidos/enriquecidos de la versión previa de <s_id>.json
+            try:
+                prev_path = get_data_path(f'{s_id}.json')
+                if os.path.exists(prev_path):
+                    with open(prev_path, 'r', encoding='utf-8') as pf:
+                        prev_items = json.load(pf).get('items', [])
+                    prev_by_link = {pi.get('link'): pi for pi in prev_items if isinstance(pi, dict) and pi.get('link')}
+                    for it in items:
+                        prev_it = prev_by_link.get(it.get('link'))
+                        if prev_it:
+                            for field in ('title_es', 'content_es', 'summary_es', 'podcast_summary', 'translated', 'photographer', 'images'):
+                                if prev_it.get(field) and not it.get(field):
+                                    it[field] = prev_it[field]
+                            if not it.get('thumbnail') and prev_it.get('thumbnail'):
+                                it['thumbnail'] = prev_it['thumbnail']
+            except Exception:
+                pass
 
         source_items[s_id] = items
 
-    print('  Actualizando cachés de artículos y miniaturas...')
-    for s_id, updater in CACHE_UPDATERS.items():
-        if s_id in source_items and source_items[s_id]:
-            try:
-                updater(source_items[s_id])
-            except Exception as e_cache:
-                print(f'     ⚠️ Error en cache de {s_id}: {e_cache}')
+    # 1. Inyectar miniaturas ya presentes en caché y traducir titulares rápido para publicar feeds enseguida
+    for s_id, items in source_items.items():
+        if items and s_id in CACHE_UPDATERS:
+            _inject_thumb(items, f'{s_id}_articles.json')
 
-    print('  Traducción automática de titulares y resúmenes al español...')
+    print('  Traducción automática de titulares y resúmenes al español...', flush=True)
     try:
         from translator import translate_article_entry, is_circuit_open
         if not is_circuit_open():
@@ -149,30 +193,26 @@ def main():
                         if is_circuit_open():
                             break
                         translate_article_entry(it)
-            print('     ✅ Traducción completada con éxito')
+            print('     ✅ Traducción completada con éxito', flush=True)
         else:
-            print('     ⚡ Traducción omitida temporalmente (Circuit Breaker activo por cuota 429)')
+            print('     ⚡ Traducción omitida temporalmente (Circuit Breaker activo por cuota 429)', flush=True)
     except Exception as e_trans:
-        print(f'     ⚠️ Error en traducción automática: {e_trans}')
+        print(f'     ⚠️ Error en traducción automática: {e_trans}', flush=True)
 
-    print('  Guardando JSONs individuales por fuente...')
-    all_entries = []
-    for s_id, items in source_items.items():
-        all_entries.extend(items)
-        save_payload(f'{s_id}.json', items)
+    # 2. Guardar inmediatamente los feeds actualizados para que la web tenga las noticias al instante
+    _persist_all_feeds(source_items)
 
-    print('  Sincronizando con archivo histórico y generando feeds.json consolidado...')
-    try:
-        from sync_archive import sync_source_json_files, export_full_feeds_json
-        from archive_db import get_connection
-        with get_connection() as conn:
-            sync_source_json_files(conn)
-            conn.commit()
-        export_full_feeds_json()
-    except Exception as e_sync:
-        print(f'  ⚠️ Error en sincronización de archivo histórico: {e_sync}')
-        all_entries.sort(key=lambda x: x.get('_parsedDate') or x.get('date') or '', reverse=True)
-        save_payload('feeds.json', all_entries)
+    # 3. Actualizar cachés de artículos completos y miniaturas en segundo paso
+    print('  Actualizando cachés de artículos y miniaturas...', flush=True)
+    for s_id, updater in CACHE_UPDATERS.items():
+        if s_id in source_items and source_items[s_id]:
+            try:
+                updater(source_items[s_id])
+            except Exception as e_cache:
+                print(f'     ⚠️ Error en cache de {s_id}: {e_cache}', flush=True)
+
+    # 4. Volver a sincronizar con las miniaturas y artículos recién enriquecidos
+    _persist_all_feeds(source_items)
 
     should_push = args.push or '--push' in sys.argv or os.environ.get('PUSH_TO_GITHUB') == '1'
     if should_push:

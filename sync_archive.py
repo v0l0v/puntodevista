@@ -188,9 +188,15 @@ def export_full_feeds_json():
                 item['tags'] = []
 
         feeds_path = get_data_path('feeds.json')
-        with open(feeds_path, 'w', encoding='utf-8') as f:
+        tmp_path = feeds_path + '.tmp'
+        with open(tmp_path, 'w', encoding='utf-8') as f:
             json.dump({'items': items, 'count': len(items), 'updated': json_files_date()}, f, ensure_ascii=False)
-        print(f"   ✓ feeds.json generado con éxito conteniendo {len(items)} artículos históricos con etiquetas.")
+        try:
+            os.chmod(tmp_path, 0o664)
+        except Exception:
+            pass
+        os.replace(tmp_path, feeds_path)
+        print(f"   ✓ feeds.json generado con éxito conteniendo {len(items)} artículos históricos con etiquetas.", flush=True)
 
 
 def json_files_date():

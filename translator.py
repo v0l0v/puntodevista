@@ -22,6 +22,7 @@ DIR = os.path.dirname(os.path.abspath(__file__))
 MODELS_DIR = os.path.join(DIR, 'translate_models', 'en_es', 'en_es')
 CACHE_FILE = get_data_path('translations_cache.json')
 _CACHE = {}
+_CACHE_LOADED = False
 
 _SP_MODEL = None
 _CT2_TRANSLATOR = None
@@ -73,20 +74,29 @@ def _ensure_local_model():
 
 
 def load_cache():
-    global _CACHE
+    global _CACHE, _CACHE_LOADED
+    if _CACHE_LOADED:
+        return _CACHE
     if os.path.exists(CACHE_FILE):
         try:
             with open(CACHE_FILE, 'r', encoding='utf-8') as f:
                 _CACHE = json.load(f)
         except Exception:
             _CACHE = {}
+    _CACHE_LOADED = True
     return _CACHE
 
 
 def save_cache():
     try:
-        with open(CACHE_FILE, 'w', encoding='utf-8') as f:
-            json.dump(_CACHE, f, ensure_ascii=False, indent=2)
+        tmp_file = CACHE_FILE + '.tmp'
+        with open(tmp_file, 'w', encoding='utf-8') as f:
+            json.dump(_CACHE, f, ensure_ascii=False)
+        try:
+            os.chmod(tmp_file, 0o664)
+        except Exception:
+            pass
+        os.replace(tmp_file, CACHE_FILE)
     except Exception as e:
         logger.warning(f"Error guardando caché de traducción: {e}")
 
@@ -139,15 +149,29 @@ def translate_text(text, is_html=False):
         try:
             soup = BeautifulSoup(text_str, 'html.parser')
             target_tags = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'figcaption', 'blockquote', 'strong', 'em', 'span']
+            nodes_to_translate = []
             for tag in soup.find_all(target_tags):
                 if tag.string:
-                    orig_s = tag.string
+                    orig_s = str(tag.string)
                     if orig_s and len(orig_s.strip()) > 1:
-                        tag.string.replace_with(_translate_plain_segment(orig_s))
+                        nodes_to_translate.append((tag, None, orig_s))
                 else:
                     for child in list(tag.children):
-                        if child.name is None and str(child).strip():
-                            child.replace_with(_translate_plain_segment(str(child)))
+                        if child.name is None and len(str(child).strip()) > 1:
+                            nodes_to_translate.append((None, child, str(child)))
+
+            if nodes_to_translate and _ensure_local_model():
+                token_batches = [_SP_MODEL.encode_as_pieces(orig_s.strip()) for _, _, orig_s in nodes_to_translate]
+                results = _CT2_TRANSLATOR.translate_batch(token_batches, max_batch_size=32)
+                for (tag_ref, child_ref, orig_s), res in zip(nodes_to_translate, results):
+                    decoded = apply_photo_glossary(_SP_MODEL.decode_pieces(res.hypotheses[0]))
+                    prefix = ' ' if orig_s.startswith(' ') else ''
+                    suffix = ' ' if orig_s.endswith(' ') else ''
+                    final_seg = prefix + decoded + suffix
+                    if tag_ref is not None and tag_ref.string is not None:
+                        tag_ref.string.replace_with(final_seg)
+                    elif child_ref is not None:
+                        child_ref.replace_with(final_seg)
             translated_res = str(soup)
         except Exception as e_html:
             logger.warning(f"Fallo en parseo HTML para traducción: {e_html}")

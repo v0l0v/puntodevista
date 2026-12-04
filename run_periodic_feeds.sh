@@ -1,8 +1,11 @@
 #!/bin/bash
 set -eo pipefail
+umask 0002
+export PYTHONUNBUFFERED=1
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
+chmod -R g+rwX "$DIR/data" "$DIR/resumenes" "$DIR/tmp_audio" "$DIR/.daily_runner.lock" "$DIR/.feeds_runner.lock" "$DIR/config.json" 2>/dev/null || true
 
 # Lock anti-solapamiento de feeds
 LOCK_FEEDS="$DIR/.feeds_runner.lock"

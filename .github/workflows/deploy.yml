@@ -1,23 +1,44 @@
-name: Auto Deploy to VPS
+name: Auto Deploy to VPS51
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-puntodevista-vps51
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    # Evitar bucle infinito cuando el cron diario de vps51 sube chore(auto): daily update
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore(auto):')
     runs-on: ubuntu-latest
     steps:
-      - name: Sincronizar servidor VPS
-        uses: appleboy/ssh-action@v1.0.0
-        continue-on-error: true
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          passphrase: ${{ secrets.VPS_PASSPHRASE }}
-          port: ${{ secrets.VPS_PORT || 22 }}
-          script: |
-            cd /home/victor/proyectos/foto || cd ~/puntodevista || exit 0
-            git pull --autostash --rebase origin main
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.VPS51_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "${{ secrets.VPS51_SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Sync code on VPS51 (/opt/v0l0v/apps/puntodevista)
+        env:
+          VPS_HOST: ${{ secrets.VPS51_HOST }}
+          VPS_PORT: ${{ secrets.VPS51_PORT }}
+          VPS_USER: ${{ secrets.VPS51_USER }}
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "${VPS_PORT}" -o BatchMode=yes -o ConnectTimeout=10 \
+            "${VPS_USER}@${VPS_HOST}" 'bash -s' << 'EOF'
+          set -euo pipefail
+          cd /opt/v0l0v/apps/puntodevista
+          git fetch origin main
+          git pull --rebase --autostash origin main
+          echo "✅ Despliegue puntodevista verificado en commit $(git rev-parse --short HEAD)"
+          EOF

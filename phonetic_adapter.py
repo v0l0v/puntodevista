@@ -90,7 +90,10 @@ def adapt_text_phonetics(text: str) -> str:
     sorted_keys = sorted(lexicon.keys(), key=lambda x: len(x), reverse=True)
     for k in sorted_keys:
         v = lexicon[k]
-        pattern = r'\b' + re.escape(k) + r'\b'
+        if re.match(r'^\w.*\w$', k):
+            pattern = r'\b' + re.escape(k) + r'\b'
+        else:
+            pattern = re.escape(k)
         adapted = re.sub(pattern, v, adapted, flags=re.IGNORECASE)
 
     # Reglas universales

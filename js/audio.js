@@ -81,7 +81,7 @@ export function selectHeroPodcastEntry(entry) {
   if (img && window.setPodcastImage) window.setPodcastImage(img, entry);
   if (title) title.textContent = entry.podcast_title || entry.title;
   if (meta && window.fmtDate) {
-    meta.textContent = 'episodio ' + (entry.num || '') + ' · ' + window.fmtDate(new Date((entry.date || '') + 'T00:00:00')) + ' · ' + fmtDur(entry.duration);
+    meta.textContent = 'episodio ' + (entry.num || '') + ' · ' + window.fmtDate(new Date(String(entry.date || '').slice(0, 10) + 'T00:00:00')) + ' · ' + fmtDur(entry.duration);
   }
   if (resumen) resumen.onclick = (e) => { e.preventDefault(); if (window.openPodcastResumen) window.openPodcastResumen(entry); };
   

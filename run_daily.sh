@@ -1,5 +1,7 @@
 #!/bin/bash
 set -eo pipefail
+umask 0002
+export PYTHONUNBUFFERED=1
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
@@ -134,7 +136,7 @@ start_llm
 
 # 9. Generar Podcast con Kokoro TTS y publicar en Telegram
 echo ">> [4/6] Generando podcast y publicando en Telegram..."
-$PYTHON daily_podcast.py
+$PYTHON daily_podcast.py || echo "⚠️ Advertencia en daily_podcast (continuando con actualización de archivo y feeds)"
 
 # Liberar inmediatamente el modelo LLM tras la generación para devolver ~4.2 GB de RAM al sistema
 stop_llm

@@ -47,16 +47,18 @@ def load_meta():
 
 
 def fmt_es(date_str):
-    d = datetime.strptime(date_str, '%Y-%m-%d')
+    d = datetime.strptime(date_str[:10], '%Y-%m-%d')
     return f'{d.day} de {MESES[d.month - 1]} de {d.year}'
 
 
 def item_lines(entry, num):
     date_str = entry['date']
-    d = datetime.strptime(date_str, '%Y-%m-%d')
-    pub = format_datetime(datetime(d.year, d.month, d.day, 5, 0, 0, tzinfo=timezone.utc))
+    base_date = date_str[:10]
+    d = datetime.strptime(base_date, '%Y-%m-%d')
+    pub_hour = 11 if len(date_str) > 10 else 5
+    pub = format_datetime(datetime(d.year, d.month, d.day, pub_hour, 0, 0, tzinfo=timezone.utc))
     ptitle = (entry.get('podcast_title') or '').strip()
-    title = f'Episodio {num} · {ptitle}' if ptitle else f'Episodio {num} · {fmt_es(date_str)}'
+    title = f'Episodio {num} · {ptitle}' if ptitle else f'Episodio {num} · {fmt_es(base_date)}'
     desc = entry.get('description') or ''
     ep_cover = f'{PODCAST_URL}/podcast-cover-{date_str}.jpg'
     dur = fmt_duration(entry.get('duration'))

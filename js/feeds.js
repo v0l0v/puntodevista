@@ -284,7 +284,7 @@ export async function fetchPodcastMeta() {
       return {
         _source: 'podcast',
         _id: 'podcast-' + e.date,
-        _parsedDate: new Date(e.date + 'T00:00:00'),
+        _parsedDate: new Date(String(e.date).slice(0, 10) + 'T00:00:00'),
         date: e.date,
         title: `Episodio ${num} · ${e.podcast_title || 'Resumen Diario'}`,
         podcast_title: e.podcast_title || 'Resumen Diario',

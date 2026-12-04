@@ -59,13 +59,26 @@ def fetch_colossal():
             if not data:
                 break
             for p in data:
+                content_html = p.get('content', {}).get('rendered', '')
+                thumb = p.get('jetpack_featured_media_url') or ''
+                if not thumb and content_html:
+                    m = re.search(r'<img[^>]+src=[\'"]([^\'"]+)[\'"]', content_html)
+                    if m:
+                        thumb = m.group(1)
+                raw_title = p.get('title', {}).get('rendered', '')
+                title = unescape(re.sub(r'<[^>]+>', '', raw_title)).strip()
+                raw_excerpt = p.get('excerpt', {}).get('rendered', '')
+                excerpt = unescape(re.sub(r'<[^>]+>', '', raw_excerpt))[:300].strip()
                 all_posts.append({
                     '_source': 'colossal',
                     '_id': p['id'],
-                    '_parsedDate': p['date'],
-                    'link': p['link'],
-                    'title': p['title']['rendered'],
-                    'content': p['content']['rendered']
+                    'date': p.get('date', '')[:10],
+                    '_parsedDate': p.get('date', ''),
+                    'link': p.get('link', ''),
+                    'title': title,
+                    'thumbnail': thumb,
+                    'excerpt': excerpt,
+                    'content': content_html
                 })
         except Exception as e:
             print(f'  Error Colossal: {e}')
@@ -360,6 +373,18 @@ def load_article_cache(filename):
         return {}
 
 
+def _save_article_cache(filename, cache):
+    dest_path = get_data_path(filename)
+    tmp_path = dest_path + '.tmp'
+    with open(tmp_path, 'w', encoding='utf-8') as f:
+        json.dump({'updated': date.today().isoformat(), 'articles': cache}, f, ensure_ascii=False)
+    try:
+        os.chmod(tmp_path, 0o664)
+    except Exception:
+        pass
+    os.replace(tmp_path, dest_path)
+
+
 def update_article_cache(filename, items, scrape_fn):
     cache = load_article_cache(filename)
     new = 0
@@ -380,14 +405,14 @@ def update_article_cache(filename, items, scrape_fn):
                             cached_data['content_es'] = translated_content
                             cached_data['translated'] = True
                             new += 1
-                            print(f'    ↻ {url.split("/")[-1][:50]} (traducido ES retroactivo)')
-                            time.sleep(1.5)
+                            _save_article_cache(filename, cache)
+                            print(f'    ↻ {url.split("/")[-1][:50]} (traducido ES retroactivo)', flush=True)
                 except Exception as e_trans:
-                    print(f'    ⚠️ Error traduciendo artículo en caché {url}: {e_trans}')
+                    print(f'    ⚠️ Error traduciendo artículo en caché {url}: {e_trans}', flush=True)
             continue
 
         if attempts:
-            time.sleep(7)
+            time.sleep(2)
         attempts += 1
         data = scrape_fn(url)
         if data and data.get('status') == 'ok':
@@ -400,17 +425,14 @@ def update_article_cache(filename, items, scrape_fn):
                         data['content_es'] = translated_content
                         data['translated'] = True
             except Exception as e_trans:
-                print(f'    ⚠️ Error traduciendo artículo {url}: {e_trans}')
+                print(f'    ⚠️ Error traduciendo artículo {url}: {e_trans}', flush=True)
 
             cache[url] = data
             new += 1
-            print(f'    + {url.split("/")[-1][:50]} (traducido ES)')
+            _save_article_cache(filename, cache)
+            print(f'    + {url.split("/")[-1][:50]} (traducido ES)', flush=True)
         else:
-            print(f'    - error {url.split("/")[-1][:50]}')
-    if new:
-        dest_path = get_data_path(filename)
-        with open(dest_path, 'w') as f:
-            json.dump({'updated': date.today().isoformat(), 'articles': cache}, f, ensure_ascii=False)
+            print(f'    - error {url.split("/")[-1][:50]}', flush=True)
     return new
 
 

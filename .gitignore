@@ -38,3 +38,6 @@ tmp_audio_render/
 .*_circuit.json
 llama/
 .env
+.env.*
+!.env.example
+:memory:.ses

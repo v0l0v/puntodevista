@@ -10,7 +10,8 @@ from pathlib import Path
 from server import (firecrawl_scrape, parse_magazine_list, clean_lomo_credit_name,
                     trim_lomo_body, scrape_generic_article)
 from update_static_data import (fetch_booooooom, fetch_tpj, fetch_swan, fetch_huck,
-                                fetch_lensculture, fetch_odlp, fetch_magnum, fetch_shootitwithfilm)
+                                fetch_lensculture, fetch_odlp, fetch_magnum, fetch_shootitwithfilm,
+                                fetch_wp_api, load_previous_items)
 from fetch_email_newsletter import fetch_email_newsletters
 
 from sources_config import get_active_sources, get_source_label
@@ -600,6 +601,50 @@ def collect_all_images(items_by_source):
             unique.append(clean)
     return unique
 
+def is_promo_or_noise_title(title):
+    if not title:
+        return True
+    t = title.strip().lower()
+    noise_patterns = (
+        'special subscription offer',
+        'subscription offer',
+        'draft by ',
+        'summer is here',
+        "c'est l'été",
+        "c’est l’été",
+        'black friday',
+        'cyber monday',
+        'gift guide',
+        'discount code',
+        'coupon',
+    )
+    return any(p in t for p in noise_patterns)
+
+
+def translate_digest_item(item):
+    """Traduce título y resumen al español si aún están en otro idioma."""
+    if not item:
+        return item
+    try:
+        from translator import translate_text
+        orig_title = (item.get('title') or '').strip()
+        if orig_title and not item.get('title_es'):
+            tr_t = translate_text(orig_title, is_html=False)
+            if tr_t and tr_t.strip() != orig_title:
+                item['title_original'] = orig_title
+                item['title_es'] = tr_t.strip()
+                item['title'] = tr_t.strip()
+        orig_sum = (item.get('summary') or '').strip()
+        if orig_sum and len(orig_sum) > 20 and not item.get('summary_es'):
+            tr_s = translate_text(orig_sum, is_html=False)
+            if tr_s and tr_s.strip() != orig_sum:
+                item['summary_es'] = tr_s.strip()
+                item['summary'] = tr_s.strip()
+    except Exception:
+        pass
+    return item
+
+
 def main():
     import sys
     global TODAY
@@ -612,20 +657,20 @@ def main():
     items_by_source = {}
 
     print('  1. Colossal...')
-    posts = fetch_colossal_articles()
+    posts = [p for p in fetch_colossal_articles() if not is_promo_or_noise_title(p.get('title', {}).get('rendered', ''))]
     colossal = []
     for p in posts:
         print(f'    → {p["title"]["rendered"][:60]}')
-        colossal.append(process_colossal(p))
+        colossal.append(translate_digest_item(process_colossal(p)))
     items_by_source['colossal'] = colossal
     print(f'    {len(colossal)} artículos')
 
     print('  2. Lomography...')
-    lomo_articles = fetch_lomography_articles()
+    lomo_articles = [a for a in fetch_lomography_articles() if not is_promo_or_noise_title(a.get('title', ''))]
     lomo = []
     for a in lomo_articles:
         print(f'    → {a["title"][:60]}')
-        lomo.append(process_lomo(a))
+        lomo.append(translate_digest_item(process_lomo(a)))
     items_by_source['lomography'] = lomo
     print(f'    {len(lomo)} artículos')
 
@@ -635,19 +680,27 @@ def main():
         label = src['name']
         if key in ('colossal', 'lomography'):
             continue
-        if key in FETCH_MAP:
-            raw_articles = FETCH_MAP[key]()
-        else:
-            from update_static_data import fetch_rss
-            raw_articles = []
-            for feed_url in (src.get('feeds') or []):
-                raw_articles.extend(fetch_rss(feed_url, key, include_content=True, fetch_page_fallback=False))
+        raw_articles = []
+        try:
+            if key in FETCH_MAP:
+                raw_articles = FETCH_MAP[key]()
+            elif src.get('type') == 'wp-api' and src.get('wp_api'):
+                raw_articles = fetch_wp_api(src['wp_api'], key)
+            else:
+                from update_static_data import fetch_rss
+                for feed_url in (src.get('feeds') or []):
+                    raw_articles.extend(fetch_rss(feed_url, key, include_content=True, fetch_page_fallback=False))
+        except Exception as e_src:
+            print(f'    ⚠️ Error en {key}: {e_src}')
+        if not raw_articles:
+            raw_articles = load_previous_items(f'{key}.json')
+
+        raw_articles = [a for a in raw_articles if not is_promo_or_noise_title(a.get('title', ''))]
         articles = [a for a in raw_articles if is_within_24h(a.get('_parsedDate') or a.get('pubDate') or a.get('date'), TODAY)]
         is_flashback = False
         if not articles and src.get('archive_mode') and raw_articles:
-            # Seleccionar una joya del archivo histórico
             candidates = [
-                a for a in raw_articles 
+                a for a in raw_articles
                 if not re.search(r'\b(deal|sale|discount|update|notice|shop|coupon|black friday)\b', a.get('title', ''), re.I)
             ]
             chosen = random.choice(candidates if candidates else raw_articles)
@@ -655,16 +708,8 @@ def main():
             is_flashback = True
             print(f'    → [Joya del archivo] {chosen.get("title")[:60]}')
 
-        if key == 'odlp':
-            filtered = []
-            for a in articles:
-                t = a.get('title', '').lower()
-                if 'summer is here' in t or "c'est l'été" in t or "c’est l’été" in t:
-                    print(f'    → [Omitido por etiqueta de verano] {a.get("title")[:60]}')
-                    continue
-                filtered.append(a)
-            articles = filtered
-        items = [process_rss_item(a, label) for a in articles]
+        # Recopilar todas las noticias de las últimas 24h (sin corte artificial)
+        items = [translate_digest_item(process_rss_item(a, label)) for a in articles]
         if is_flashback:
             for item in items:
                 item['is_archive_flashback'] = True
