@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Thu, 03 Dec 2026 08:31:26 +0000</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 08:42:41 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2282,6 +2282,28 @@ El Ojo de la Fotografía: Nuevos Retratos en el LomoChrome Classicolor y Memoria
     <itunes:author>Punto de vista</itunes:author>
     <itunes:summary><![CDATA[Título:
 El Ojo de la Fotografía: Nuevos Retratos en el LomoChrome Classicolor y Memoria Tibetana]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 75 · Punto de Vista: Las Mágicas Estupas de Boudhanath y Nuevos Enfoques en la Fotografía</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-12-04.mp3</guid>
+    <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[Título:
+---Punto de Vista: Las Mágicas Estupas de Boudhanath y Nuevos Enfoques en la Fotografía
+---
+
+Resumen editorial:]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-12-04.mp3" length="1834560" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-12-04.jpg"/>
+    <itunes:duration>5:05</itunes:duration>
+    <itunes:title>Episodio 75 · Punto de Vista: Las Mágicas Estupas de Boudhanath y Nuevos Enfoques en la Fotografía</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[Título:
+---Punto de Vista: Las Mágicas Estupas de Boudhanath y Nuevos Enfoques en la Fotografía
+---
+
+Resumen editorial:]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
