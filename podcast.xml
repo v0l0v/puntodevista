@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Fri, 04 Dec 2026 08:42:41 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 08:19:59 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2304,6 +2304,24 @@ Resumen editorial:]]></description>
 ---
 
 Resumen editorial:]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 76 · : Punto de Vista: La Fotografía en Nuestras Vidas Diarias</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-12-05.mp3</guid>
+    <pubDate>Sat, 05 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[Título: Punto de Vista: La Fotografía en Nuestras Vidas Diarias
+
+Resumen editorial: En este episodio, exploramos cómo la fotografía juega un papel crucial en nuestra vida cotidiana. Desde la innovadora Lomography München Kino B hasta el legado de Emmanuel Monzon, descubrimos cómo la cámara puede ser un medio de expresión personal y una herramienta para capturar la belleza en la vida. También revisamos el archivo histórico de Ain't-Bad y EMULSIVE, ofreciendo una mirada a la evolución de la fotografía. Con estos temas, reflexionamos sobre cómo la fotografía puede ayudarnos a entender y apreciar mejor nuestro entorno y experiencias diarias.]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-12-05.mp3" length="2609511" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-12-05.jpg"/>
+    <itunes:duration>1:48</itunes:duration>
+    <itunes:title>Episodio 76 · : Punto de Vista: La Fotografía en Nuestras Vidas Diarias</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[Título: Punto de Vista: La Fotografía en Nuestras Vidas Diarias
+
+Resumen editorial: En este episodio, exploramos cómo la fotografía juega un papel crucial en nuestra vida cotidiana. Desde la innovadora Lomography München Kino B hasta el legado de Emmanuel Monzon, descubrimos cómo la cámara puede ser un medio de expresión personal y una herramienta para capturar la belleza en la vida. También revisamos el archivo histórico de Ain't-Bad y EMULSIVE, ofreciendo una mirada a la evolución de la fotografía. Con estos temas, reflexionamos sobre cómo la fotografía puede ayudarnos a entender y apreciar mejor nuestro entorno y experiencias diarias.]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
