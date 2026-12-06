@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Sat, 05 Dec 2026 08:19:59 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 08:31:31 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2322,6 +2322,20 @@ Resumen editorial: En este episodio, exploramos cómo la fotografía juega un pa
     <itunes:summary><![CDATA[Título: Punto de Vista: La Fotografía en Nuestras Vidas Diarias
 
 Resumen editorial: En este episodio, exploramos cómo la fotografía juega un papel crucial en nuestra vida cotidiana. Desde la innovadora Lomography München Kino B hasta el legado de Emmanuel Monzon, descubrimos cómo la cámara puede ser un medio de expresión personal y una herramienta para capturar la belleza en la vida. También revisamos el archivo histórico de Ain't-Bad y EMULSIVE, ofreciendo una mirada a la evolución de la fotografía. Con estos temas, reflexionamos sobre cómo la fotografía puede ayudarnos a entender y apreciar mejor nuestro entorno y experiencias diarias.]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 77 · Punto de Vista 77: Fotografía en Movimiento</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-12-06.mp3</guid>
+    <pubDate>Sun, 06 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[Punto de Vista 77: Fotografía en Movimiento]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-12-06.mp3" length="3946376" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-12-06.jpg"/>
+    <itunes:duration>2:44</itunes:duration>
+    <itunes:title>Episodio 77 · Punto de Vista 77: Fotografía en Movimiento</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[Punto de Vista 77: Fotografía en Movimiento]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
