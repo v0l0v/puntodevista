@@ -145,7 +145,7 @@ def gemini_api_request(prompt, system_instruction=None):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
         for attempt in range(len(backoff_delays) + 1):
             try:
-                resp = requests.post(url, json=body, timeout=110, proxies={'http': None, 'https': None})
+                resp = requests.post(url, json=body, timeout=110)
                 if resp.status_code == 200:
                     data = resp.json()
                     candidates = data.get('candidates', [])
