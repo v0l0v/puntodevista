@@ -111,7 +111,7 @@ from config import get_gemini_key, get_gemini_model
 
 def gemini_api_request(prompt, system_instruction=None):
     """
-    Realiza la petición directamente a la API de Google Gemini (probando gemini-2.5-flash, gemini-2.0-flash y gemini-flash-latest).
+    Realiza la petición directamente a la API de Google Gemini (probando gemini-2.5-flash, gemini-3.1-flash-lite, gemini-3.1-flash-lite-preview y gemini-flash-latest).
     """
     key = get_gemini_key()
     if not key:
@@ -119,41 +119,67 @@ def gemini_api_request(prompt, system_instruction=None):
 
     preferred = get_gemini_model('gemini-2.5-flash')
     models_to_try = []
-    for m in (preferred, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'):
+    for m in (preferred, 'gemini-2.5-flash', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-flash-latest'):
         if m and m not in models_to_try:
             models_to_try.append(m)
 
-    body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
+    backoff_delays = (5, 15)
+
+    for model in models_to_try:
+        gen_config = {
             "temperature": 0.65,
             "maxOutputTokens": 16384
         }
-    }
-    if system_instruction:
-        body["systemInstruction"] = {
-            "parts": [{"text": system_instruction}]
-        }
+        if model == 'gemini-2.5-flash':
+            gen_config["thinkingConfig"] = {"thinkingBudget": 0}
 
-    for model in models_to_try:
+        body = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": gen_config
+        }
+        if system_instruction:
+            body["systemInstruction"] = {
+                "parts": [{"text": system_instruction}]
+            }
+
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-        for attempt in range(2):
+        for attempt in range(len(backoff_delays) + 1):
             try:
-                resp = requests.post(url, json=body, timeout=75, proxies={'http': None, 'https': None})
+                resp = requests.post(url, json=body, timeout=110, proxies={'http': None, 'https': None})
                 if resp.status_code == 200:
                     data = resp.json()
                     candidates = data.get('candidates', [])
                     if candidates and 'content' in candidates[0]:
                         parts = candidates[0]['content'].get('parts', [])
-                        if parts and 'text' in parts[0]:
+                        text_parts = [
+                            p['text'] for p in parts
+                            if isinstance(p, dict) and 'text' in p and not p.get('thought')
+                        ]
+                        if not text_parts:
+                            text_parts = [p['text'] for p in parts if isinstance(p, dict) and 'text' in p]
+                        combined = ''.join(text_parts).strip()
+                        if combined:
                             print(f"  ✅ Guion generado exitosamente con Google Gemini ({model})")
-                            return parts[0]['text'].strip()
-                elif resp.status_code in (429, 500, 503) and attempt == 0:
-                    time.sleep(4)
-                    continue
+                            return combined
+                elif resp.status_code in (429, 500, 503):
+                    if attempt < len(backoff_delays):
+                        wait_s = backoff_delays[attempt]
+                        print(f"  ⏳ Google Gemini ({model}) devolvió HTTP {resp.status_code}; reintentando en {wait_s}s...")
+                        time.sleep(wait_s)
+                        continue
+                    print(f"  ⚠️ Google Gemini ({model}) agotó reintentos con HTTP {resp.status_code}: {resp.text[:180]}")
+                    break
                 else:
                     print(f"  ⚠️ Google Gemini ({model}) respondió con código {resp.status_code}: {resp.text[:180]}")
                     break
+            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+                if attempt < len(backoff_delays):
+                    wait_s = backoff_delays[attempt]
+                    print(f"  ⏳ Error de conexión/timeout con Google Gemini ({model}): {e}; reintentando en {wait_s}s...")
+                    time.sleep(wait_s)
+                    continue
+                print(f"  ⚠️ Error conectando con Google Gemini ({model}): {e}")
+                break
             except Exception as e:
                 print(f"  ⚠️ Error conectando con Google Gemini ({model}): {e}")
                 break
@@ -235,9 +261,9 @@ def llm_request(prompt, system_instruction=None):
         "El guion locutable íntegro narrado exclusivamente por [ROBERTO] y dividido en bloques ágiles mediante ---RAFAGA---\n\n"
         "REGLAS CRÍTICAS INQUEBRANTABLES:\n"
         "1. UN SOLO NARRADOR: Todo el episodio lo conduce únicamente [ROBERTO]. No existe ningún otro locutor.\n"
-        "2. RESUMEN POR MEDIOS EN BLOQUES DE MÁXIMO 3: Agrupa el repaso de medios en COMO MÁXIMO 3 BLOQUES DE NOTICIAS en todo el programa. Dentro de cada bloque comenta hasta 3 medios de forma fluida y enlazada, y de cada medio resume como máximo 3 noticias integradas en el mismo comentario. NUNCA pongas una ---RAFAGA--- después de cada noticia suelta.\n"
+        "2. ESTRUCTURA COMPLETA POR BLOQUES: Desarrolla TODOS los bloques informativos incluidos en el dossier del usuario respetando su orden y división (máximo 3 noticias por bloque del mismo medio), separados únicamente entre grandes bloques por ---RAFAGA---. NUNCA omitas bloques del dossier ni pongas ---RAFAGA--- tras cada noticia suelta.\n"
         "3. 100% EN ESPAÑOL NATURAL: Traduce e integra en español todos los titulares y conceptos. Prohibido leer títulos largos en inglés o francés y prohibido usar muletillas mecánicas como 'En primer lugar', 'Luego', 'Continuamos con' o 'Ahora'.\n"
-        "4. NUNCA escribas acotaciones ni instrucciones entre corchetes o paréntesis dentro del texto de [ROBERTO]."
+        "4. NUNCA escribas acotaciones, plantillas ni instrucciones literales del prompt (como '(Saludo cálido...)', '(Desarrollo fluido...)' o 'Escribe aquí...') dentro del título, resumen o texto de [ROBERTO]."
     )
 
     print("  🌐 [Motor Primario] Intentando generación con Google Gemini...")
@@ -1252,6 +1278,8 @@ def parse_summary(summary, fallback_title=''):
         c = cand.strip().splitlines()[0].strip()
         c = re.sub(r'^(?:#+\s*)?(?:Título|Titulo|Episodio\s*\d+\s*[·:-])?\s*', '', c, flags=re.IGNORECASE)
         c = re.sub(r'[-*#"_`«»]', '', c).strip()
+        if re.search(r'escribe aqu[ií]|t[ií]tulo period[ií]stico y atractivo|period[ií]stico y atractivo para el episodio', c, re.IGNORECASE):
+            return ''
         if re.fullmatch(r'(?:TITLE|LOCUTABLE|RAFAGA|ROBERTO|\W)*', c, flags=re.IGNORECASE) or len(c) < 6:
             return ''
         return c
@@ -1277,7 +1305,7 @@ def parse_summary(summary, fallback_title=''):
     return podcast_title, resumen, locutable
 
 
-def validate_podcast_script(locutable, expected_speakers=None):
+def validate_podcast_script(locutable, expected_speakers=None, total_news_count=None):
     """Quality Gate: Valida que el guion contenga exclusivamente las intervenciones de Roberto,
     separadores ---RAFAGA--- entre bloques, la reflexión general de cierre y despedida (sin retos fotográficos)."""
     clean = normalize_speaker_tags(locutable)
@@ -1292,6 +1320,15 @@ def validate_podcast_script(locutable, expected_speakers=None):
     if len(rafagas) < 2:
         errors.append(f"Se requieren separadores ---RAFAGA--- entre bloques (detectados: {len(rafagas)}).")
 
+    placeholder_re = re.compile(
+        r'(?:saludo cálido y avance ágil|desarrollo fluido del bloque|cierre final:\s*reflexión general|'
+        r'escribe aquí(?:\s+en la primera línea)?\s+un título|escribe aquí un resumen editorial|'
+        r'bloques siguientes separados cada uno)',
+        re.IGNORECASE
+    )
+    if placeholder_re.search(clean):
+        errors.append("El guion contiene instrucciones o plantillas literales del prompt sin redactar.")
+
     # Verificar que el bloque final incluya la reflexión general y despedida
     last_turn = turns[-1] if turns else ""
     has_despedida = bool(re.search(r'\b(?:mañana|fotos|escuchamos|carretes|baterías|reflexi[óo]n|mirada|imagen|fotograf[íi]a)\b', last_turn, re.IGNORECASE))
@@ -1304,7 +1341,12 @@ def validate_podcast_script(locutable, expected_speakers=None):
         errors.append("El cierre no debe incluir un reto o proyecto fotográfico impuesto; debe ser una reflexión general sobre las noticias.")
 
     total_len = sum(len(t) for t in turns)
-    if total_len < 700:
+    total_words = len(re.findall(r'\b\w+\b', ' '.join(turns)))
+    if total_news_count and total_news_count >= 5:
+        min_words_required = max(550, int(total_news_count * 45))
+        if total_words < min_words_required:
+            errors.append(f"El guion es demasiado corto para {total_news_count} noticias ({total_words} palabras; mínimo requerido: {min_words_required}).")
+    elif total_len < 1200:
         errors.append(f"El texto locutable es demasiado corto ({total_len} caracteres).")
 
     is_valid = len(errors) == 0
@@ -1751,7 +1793,7 @@ def main():
 
         fb_title = (primary.get('title_es') or primary.get('title') or '') if primary else ''
         podcast_title, resumen, locutable = parse_summary(summary, fallback_title=fb_title)
-        is_valid, validation_errors, speaker_turns = validate_podcast_script(locutable)
+        is_valid, validation_errors, speaker_turns = validate_podcast_script(locutable, total_news_count=len(articles))
 
         if is_valid:
             spk_info = ", ".join(f"{k} ({len(v)} turnos, {sum(len(t) for t in v)} caracteres)" for k, v in sorted(speaker_turns.items()))
