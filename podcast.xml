@@ -6,7 +6,7 @@
 <atom:link href="https://puntodevista.click/podcast.xml" rel="self" type="application/rss+xml"/>
 <description>Resumen diario en audio de inspiración fotográfica: Colossal, Lomography Magazine, Booooooom, The Photographic Journal, Swann Galleries y Huck Magazine.</description>
 <language>es</language>
-<lastBuildDate>Mon, 07 Dec 2026 08:20:00 +0000</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 08:47:51 +0000</lastBuildDate>
 <image><url>https://puntodevista.click/podcast-cover.jpg</url><title>Punto de vista — podcast diario</title><link>https://puntodevista.click/</link></image>
 <itunes:image href="https://puntodevista.click/podcast-cover.jpg"/>
 <itunes:author>Punto de vista</itunes:author>
@@ -2352,6 +2352,20 @@ Resumen editorial: En este episodio, exploramos cómo la fotografía juega un pa
     <itunes:author>Punto de vista</itunes:author>
     <itunes:summary><![CDATA[Punto de Vista - Episodio 78: Diciembre de 2026
 ---]]></itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+  </item>
+  <item>
+    <title>Episodio 79 · Escribe aquí un título periodístico y atractivo en español para el episodio (sin comillas ni etiquetas)</title>
+    <link>https://puntodevista.click/</link>
+    <guid isPermaLink="true">https://puntodevista.click/podcast/podcast-2026-12-08.mp3</guid>
+    <pubDate>Tue, 08 Dec 2026 05:00:00 +0000</pubDate>
+    <description><![CDATA[Las imágenes que iluminan: Fotografía de autor en la era digital]]></description>
+    <enclosure url="https://puntodevista.click/podcast/podcast-2026-12-08.mp3" length="4535632" type="audio/mpeg"/>
+    <itunes:image href="https://puntodevista.click/podcast/podcast-cover-2026-12-08.jpg"/>
+    <itunes:duration>3:08</itunes:duration>
+    <itunes:title>Episodio 79 · Escribe aquí un título periodístico y atractivo en español para el episodio (sin comillas ni etiquetas)</itunes:title>
+    <itunes:author>Punto de vista</itunes:author>
+    <itunes:summary><![CDATA[Las imágenes que iluminan: Fotografía de autor en la era digital]]></itunes:summary>
     <itunes:explicit>false</itunes:explicit>
   </item>
 </channel>
